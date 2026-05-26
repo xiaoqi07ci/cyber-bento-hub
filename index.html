@@ -1,0 +1,162 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />  
+  <title>Cyber Bento Hub v3.0</title>  
+  <link rel="stylesheet" href="style.css">  
+</head>  
+<body>    <header class="page-top clock-strip" aria-label="Time and Weather">  
+    <div class="clock-strip__inner">  
+      <div class="clock-strip__times">  
+        <div class="clock-block">  
+          <span class="clock-label">Current Time</span>  
+          <button type="button" class="clock-time" id="clock" title="Click: 12h (AM/PM) ⟷ 24h">00<span class="sep">:</span>00<span class="sep">:</span>00</button>  
+        </div>  
+        <p class="clock-date" id="date">—</p>  
+      </div>  
+      <div class="strip-weather" aria-label="Weather">  
+        <div class="strip-weather__top">  
+          <span class="weather-icon" aria-hidden="true">⛅</span>  
+          <div class="strip-weather__body">  
+            <span class="strip-weather__label">Weather</span>  
+            <p class="weather-temp">+12<span>°C</span></p>  
+            <p class="weather-desc">Cloudy, no precipitation</p>  
+          </div>  
+        </div>  
+        <div class="strip-weather__meta">  
+          <span id="weather-humidity">Humidity — 62%</span>  
+          <span id="weather-wind">Wind — 3 m/s</span>  
+        </div>  
+      </div>  
+    </div>  
+  </header>    <main class="bento">  <section class="card card--led-display" id="fullscreen-target">  
+  <div class="led-screen" id="led-screen-node">  
+    <div class="marquee-wrapper">  
+      <div class="led-text" id="led-output">SYSTEM ONLINE //</div>  
+    </div>  
+    <div class="led-grid-overlay" id="led-overlay"></div>  
+    <div class="fullscreen-hint">Double tap for Fullscreen</div>  
+  </div>  
+</section>  
+
+<section class="card card--control-panel">  
+  <div class="panel-header">  
+    <h2>LED CORE CONTROL //</h2>  
+    <div class="status-indicator" id="status-node">READY</div>  
+  </div>  
+
+  <div class="control-group">  
+    <label>Quick Cyber Themes</label>  
+    <div class="presets-row">  
+      <button class="preset-btn" data-preset="matrix">🟢 Matrix</button>  
+      <button class="preset-btn" data-preset="cyber">🟡 Cyber</button>  
+      <button class="preset-btn" data-preset="danger">🔴 ALERT</button>  
+    </div>  
+  </div>  
+
+  <div class="control-group">  
+    <label for="text-input">Marquee Text</label>  
+    <input type="text" id="text-input" value="SYSTEM ONLINE //" maxlength="60" placeholder="Type a message...">  
+  </div>  
+
+  <div class="control-row">  
+    <div class="control-group">  
+      <label>LED Color</label>  
+      <div class="custom-color-picker" id="color-trigger">  
+        <div class="color-preview" id="color-preview-node"></div>  
+        <span id="color-hex-text">#00ffcc</span>  
+        <input type="color" id="color-picker" value="#00ffcc">  
+      </div>  
+    </div>  
+    <div class="control-group">  
+      <label for="font-select">Typography</label>  
+      <select id="font-select">  
+        <option value="'Courier New', monospace">Classic Matrix</option>  
+        <option value="'Impact', sans-serif">Neon Cyber</option>  
+        <option value="system-ui, sans-serif">Modern Tech</option>  
+      </select>  
+    </div>  
+  </div>  
+
+  <div class="control-row">  
+    <div class="control-group">  
+      <label for="speed-slider">Scroll Speed</label>  
+      <input type="range" id="speed-slider" min="2" max="22" value="12">  
+    </div>  
+    <div class="control-group">  
+      <label for="size-slider">Pixel Grain Size</label>  
+      <input type="range" id="size-slider" min="3" max="10" value="5">  
+    </div>  
+  </div>  
+    
+  <button class="fullscreen-btn" id="manual-fs-btn">Switch to Fullscreen</button>  
+</section>  
+
+<section class="card card--modal-triggers">  
+  <h2 class="card-title">Extra Utilities</h2>  
+  <div class="modal-buttons-layout">  
+    <button type="button" class="menu-trigger-btn" id="open-paint-btn">🎨 Pixel Art Board</button>  
+    <button type="button" class="menu-trigger-btn" id="open-quote-btn">💡 Focus Zone / Quotes</button>  
+  </div>  
+</section>  
+
+<section class="card card--links">  
+  <h2 class="card-title">Quick Links</h2>  
+  <ul class="links-list">  
+    <li>  
+      <a href="https://www.sololearn.com" target="_blank" rel="noopener noreferrer">  
+        <span class="link-icon link-icon--sl">&lt;/&gt;</span> SoloLearn  
+      </a>  
+    </li>  
+    <li>  
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">  
+        <span class="link-icon link-icon--gh">◇</span> GitHub  
+      </a>  
+    </li>  
+    <li>  
+      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">  
+        <span class="link-icon link-icon--yt">▶</span> YouTube  
+      </a>  
+    </li>  
+  </ul>  
+</section>  
+
+<section class="card card--todo">  
+  <h2 class="card-title">Weekend Routine Plan</h2>  
+  <ul class="todo-list">  
+    <li class="todo-item"><input type="checkbox" id="t1" /><label for="t1">Sleep in without an alarm</label></li>  
+    <li class="todo-item"><input type="checkbox" id="t2" /><label for="t2">Slow breakfast and hot coffee</label></li>  
+    <li class="todo-item"><input type="checkbox" id="t3" /><label for="t3">Take a fresh air walk outside</label></li>  
+    <li class="todo-item"><input type="checkbox" id="t4" /><label for="t4">Watch a movie or read a book</label></li>  
+    <li class="todo-item"><input type="checkbox" id="t5" /><label for="t5">Hang out with good friends</label></li>  
+  </ul>  
+</section>
+
+  </main>    <div class="modal-overlay" id="paint-modal">  
+    <div class="modal-window">  
+      <div class="modal-header">  
+        <h3>PIXEL BOARD</h3>  
+        <button class="close-modal-btn" id="close-paint-btn">&times;</button>  
+      </div>  
+      <div class="modal-body">  
+        <div class="play-head">  
+          <p>Tap cells to draw patterns. Your canvas state will be auto-saved.</p>  
+          <button type="button" class="btn-ghost" id="pixelClear">Reset</button>  
+        </div>  
+        <div class="pixel-grid" id="pixelGrid" role="application"></div>  
+      </div>  
+    </div>  
+  </div>    <div class="modal-overlay" id="quote-modal">  
+    <div class="modal-window">  
+      <div class="modal-header">  
+        <h3>FOCUS ZONE</h3>  
+        <button class="close-modal-btn" id="close-quote-btn">&times;</button>  
+      </div>  
+      <div class="modal-body" id="focusZone" style="text-align: center; display: flex; flex-direction: column; gap: 16px;">  
+        <p class="focus-hint">Click the button below to generate an inspirational dev quote.</p>  
+        <blockquote class="focus-quote" id="focusQuote">Click "New Quote" to initialize.</blockquote>  
+        <button type="button" class="btn-focus" id="focusQuoteBtn">New Quote</button>  
+      </div>  
+    </div>  
+  </div>    <script src="script.js"></script>  </body>  
+</html>
