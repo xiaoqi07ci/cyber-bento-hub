@@ -243,6 +243,11 @@
   overflow-y: auto;
 }
 
+/* Full-page views need to fill the available space */
+.content > div {
+  animation: fade-in 0.3s ease-out;
+}
+
 .widget-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

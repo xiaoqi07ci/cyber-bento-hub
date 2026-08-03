@@ -1,0 +1,152 @@
+/* ============================================
+   Pomodoro Widget Styles
+   ============================================ */
+
+.pomodoro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mode-tabs {
+  display: flex;
+  gap: var(--space-1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-full);
+  padding: 3px;
+}
+
+.mode-tab {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  transition: all var(--duration-fast);
+  white-space: nowrap;
+  letter-spacing: var(--tracking-wide);
+}
+
+.mode-tab--active {
+  background: rgba(var(--color-accent-rgb), 0.15);
+  color: var(--color-accent);
+}
+
+.ring-wrap {
+  position: relative;
+  width: 130px;
+  height: 130px;
+}
+
+.ring-svg {
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(var(--color-accent-rgb), 0.6));
+  transition: stroke-dashoffset 1s linear;
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.time-display {
+  font-family: var(--font-mono);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(var(--color-accent-rgb), 0.5);
+}
+
+.mode-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-text-dim);
+  margin-top: 4px;
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.ctrl-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  transition: all var(--duration-fast);
+}
+
+.ctrl-btn:hover {
+  border-color: rgba(var(--color-accent-rgb), 0.4);
+  color: var(--color-accent);
+  background: rgba(var(--color-accent-rgb), 0.05);
+}
+
+.play-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(var(--color-accent-rgb), 0.12);
+  border: 1.5px solid rgba(var(--color-accent-rgb), 0.4);
+  color: var(--color-accent);
+  font-size: var(--text-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.play-btn:hover {
+  background: rgba(var(--color-accent-rgb), 0.22);
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(var(--color-accent-rgb), 0.25);
+}
+
+.sessions {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.session-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--color-accent-rgb), 0.4);
+  transition: all var(--duration-fast);
+}
+
+.session-dot--done {
+  background: var(--color-accent);
+  box-shadow: 0 0 6px rgba(var(--color-accent-rgb), 0.5);
+  border-color: var(--color-accent);
+}

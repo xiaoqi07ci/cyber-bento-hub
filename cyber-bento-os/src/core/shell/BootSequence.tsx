@@ -71,7 +71,7 @@ export function BootSequence() {
       <div className={styles.boot__logo}>{APP_NAME}</div>
 
       <div className={styles.boot__terminal}>
-        <div className={styles.boot__terminal_header || styles["boot__terminal-header"]}>
+        <div className={styles["boot__terminal-header"]}>
           <span className={`${styles.boot__dot} ${styles["boot__dot--red"]}`} />
           <span className={`${styles.boot__dot} ${styles["boot__dot--yellow"]}`} />
           <span className={`${styles.boot__dot} ${styles["boot__dot--green"]}`} />

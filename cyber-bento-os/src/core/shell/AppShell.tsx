@@ -24,7 +24,7 @@ import { formatTime, formatDate } from "@/lib/dates";
 import { playSound } from "@/lib/sounds";
 import { cn } from "@/lib/cn";
 
-// Widget components
+// Widget components (dashboard)
 import { ClockWidget } from "@/modules/clock/ClockWidget";
 import { WeatherWidget } from "@/modules/weather/WeatherWidget";
 import { LEDMatrixWidget } from "@/modules/led-matrix/LEDMatrixWidget";
@@ -34,6 +34,18 @@ import { PomodoroWidget } from "@/modules/pomodoro/PomodoroWidget";
 import { QuickLinksWidget } from "@/modules/links/QuickLinksWidget";
 import { QuotesWidget } from "@/modules/quotes/QuotesWidget";
 import { PixelArtWidget } from "@/modules/pixel-art/PixelArtWidget";
+
+// Full-page view components
+import { TasksView } from "@/modules/tasks/TasksView";
+import { NotesView } from "@/modules/notes/NotesView";
+import { PomodoroView } from "@/modules/pomodoro/PomodoroView";
+import { CalendarView } from "@/modules/calendar/CalendarView";
+import { HabitsView } from "@/modules/habits/HabitsView";
+import { GithubView } from "@/modules/github/GithubView";
+import { TerminalView } from "@/modules/terminal/TerminalView";
+import { DevToolsView } from "@/modules/devtools/DevToolsView";
+import { SettingsView } from "@/modules/settings/SettingsView";
+import { ComingSoonView } from "@/core/shell/ComingSoonView";
 
 import styles from "./AppShell.module.css";
 
@@ -289,7 +301,7 @@ function WidgetGrid() {
         strategy={rectSortingStrategy}
       >
         <div className={styles["widget-grid"]}>
-          {orderedWidgets.map((widget, i) => {
+          {orderedWidgets.map((widget) => {
             const Component = WIDGET_COMPONENTS[widget.type];
             if (!Component) return null;
 
@@ -303,6 +315,53 @@ function WidgetGrid() {
       </SortableContext>
     </DndContext>
   );
+}
+
+// ---- View Router ----
+// Routes the activeView state to the correct full-page component
+function ViewRouter() {
+  const activeView = useAppStore((s) => s.activeView);
+
+  switch (activeView) {
+    case "dashboard":
+      return <WidgetGrid />;
+    case "notes":
+      return <NotesView />;
+    case "tasks":
+      return <TasksView />;
+    case "calendar":
+      return <CalendarView />;
+    case "pomodoro":
+      return <PomodoroView />;
+    case "habits":
+      return <HabitsView />;
+    case "github":
+      return <GithubView />;
+    case "terminal":
+      return <TerminalView />;
+    case "devtools":
+      return <DevToolsView />;
+    case "settings":
+      return <SettingsView />;
+    case "ai":
+      return (
+        <ComingSoonView
+          title="AI Chat"
+          icon="🤖"
+          description="Your AI-powered assistant is being trained. Soon you'll be able to chat, generate code, and get intelligent suggestions right from your dashboard."
+        />
+      );
+    case "feeds":
+      return (
+        <ComingSoonView
+          title="Intel Feed"
+          icon="📡"
+          description="A curated intelligence feed with tech news, dev updates, and personalized content is on its way."
+        />
+      );
+    default:
+      return <WidgetGrid />;
+  }
 }
 
 // ---- Main AppShell ----
@@ -320,7 +379,7 @@ export function AppShell() {
       >
         <TopBar />
         <div className={styles.content}>
-          <WidgetGrid />
+          <ViewRouter />
         </div>
       </main>
     </div>

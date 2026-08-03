@@ -1,0 +1,97 @@
+/* ============================================
+   Pixel Art Widget Styles
+   ============================================ */
+
+.pixel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.canvas-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.canvas {
+  border-radius: var(--radius-sm);
+  cursor: crosshair;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.15);
+  image-rendering: pixelated;
+  max-width: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.color-picker-wrap {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.color-swatch--active {
+  border-color: white;
+  transform: scale(1.2);
+  box-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+.tool-btn {
+  font-size: var(--text-xs);
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  transition: all var(--duration-fast);
+}
+
+.tool-btn:hover {
+  border-color: rgba(var(--color-accent-rgb), 0.4);
+  color: var(--color-accent);
+}
+
+.tool-btn--active {
+  background: rgba(var(--color-accent-rgb), 0.1);
+  border-color: rgba(var(--color-accent-rgb), 0.4);
+  color: var(--color-accent);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.action-btn {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-dim);
+  letter-spacing: var(--tracking-wide);
+  transition: all var(--duration-fast);
+}
+
+.action-btn:hover {
+  color: var(--color-text-primary);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.action-btn--danger:hover {
+  color: var(--color-danger);
+  border-color: rgba(255, 0, 85, 0.3);
+}
